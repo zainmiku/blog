@@ -2,10 +2,6 @@ package com.fanhoufang.blog.entity.po;
 
 import java.io.Serializable;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-
 import lombok.Data;
 
 /**
@@ -17,12 +13,10 @@ import lombok.Data;
  * @since 2023-02-11
  */
 @Data
-@TableName("blog.user")
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @TableId(value = "user_id", type = IdType.AUTO)
     private Integer userId;
 
     /**
@@ -34,6 +28,4 @@ public class User implements Serializable {
      * 密码
      */
     private String password;
-
-
 }

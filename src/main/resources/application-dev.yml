@@ -15,13 +15,3 @@ spring:
 
 server:
   port: 8080
-
-#by zhengkai.blog.csdn.net
-#mybatis-plus配置控制台打印完整带参数SQL语句
-mybatis-plus:
-  configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-
-
-rsakey: MIIJQgIBADANBgkqhkiG9w0BAQE
-secret: urwe543543u

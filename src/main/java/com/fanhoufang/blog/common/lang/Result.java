@@ -21,13 +21,6 @@ public class Result<T> implements Serializable {
         result.setData(data);
         return result;
     }
-    public static <T> Result<T> success(String msg) {
-        Result<T> result = new Result<>();
-        result.setCode(ReturnCode.OK.getCode());
-        result.setMsg(msg);
-        result.setData(null);
-        return result;
-      }
 
     public static <T> Result<T> success(T data) {
         Result<T> result = new Result<>();

@@ -9,10 +9,9 @@ import org.springframework.lang.Nullable;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import jakarta.annotation.Resource;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 
 
@@ -44,7 +43,7 @@ public class ResponseAdvice implements ResponseBodyAdvice<Object> {
 	    if (o instanceof String msg) {
 		    try {
 			    return objectMapper.writeValueAsString(Result.success(msg));
-		    } catch (JsonProcessingException e) {
+		    } catch (JacksonException e) {
 			    e.printStackTrace();
 		    }
 	    }
