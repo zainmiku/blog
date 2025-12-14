@@ -6,8 +6,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.fanhoufang.blog.common.constant.ReturnCode;
 import com.fanhoufang.blog.common.exception.BusinessException;
-import com.fanhoufang.blog.entity.po.SysUser;
-import com.fanhoufang.blog.service.SysUserService;
+import com.fanhoufang.blog.repository.SysUserRepository;
+
+import lombok.RequiredArgsConstructor;
 
 /**
  * <p>
@@ -20,14 +21,10 @@ import com.fanhoufang.blog.service.SysUserService;
 
 @RestController
 @RequestMapping("/user")
+@RequiredArgsConstructor // 为所有final字段生成构造器
 public class UserController {
 
-    private final SysUserService sUserService;
-
-    // 如果只有一个构造器，可以省略@Autowired
-    public UserController(SysUserService sUserService) {
-        this.sUserService = sUserService;
-    }
+    private final SysUserRepository sUserService;
 
     @GetMapping(value = "test")
     public String test() {
@@ -39,11 +36,11 @@ public class UserController {
     public String err() {
         throw new BusinessException(ReturnCode.CD999);
     }
-    
+
     @GetMapping("get")
     public Long get() {
         Long selectCount = sUserService.count();
-        sUserService.lambdaQuery().eq(s->s.getName(), "小明").one();
+        sUserService.lambdaQuery().eq(s -> s.getName(), "小明").one();
         return selectCount;
     }
 }

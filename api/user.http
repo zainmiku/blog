@@ -11,6 +11,9 @@ GET http://{{Base}}/user/err
 GET http://{{Base}}/user/get
 
 ###
+GET http://{{Base}}/book/get?id=1
+
+###
 POST http://{{Base}}/user/changePassword
 content-type: application/json
 
