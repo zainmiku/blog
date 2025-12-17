@@ -4,7 +4,7 @@
     <springProperty name="LOG_PATH" source="logging.path" defaultValue="./log"/>
     <!-- 日志输出格式 -->
 <!--    <property name="log.pattern" value="%d{HH:mm:ss.SSS} [%thread] %-5level %logger{20} - [%method,%line] - %msg%n"/>-->
-    <property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %magenta(%-5level) %green([%-50.50class]) >>> %cyan(%msg) %n"/>
+    <property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %magenta(%-5level) %green([%-35.35class][%line]) >>> %cyan(%msg) %n"/>
 
     <!-- 控制台输出 -->
     <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
